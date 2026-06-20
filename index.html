@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Өріс — Ауыл өнімдері</title>
+    <!-- Tailwind CSS (Дизайнды әдемі ету үшін) -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- FontAwesome Иконкалар үшін -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background-color: #0b0f19; color: #f3f4f6; font-family: sans-serif; }
+        .gradient-text { background: linear-gradient(45deg, #10b981, #3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    </style>
+</head>
+<body class="p-4 max-w-md mx-auto pb-24">
+
+    <!-- Header (Жоғарғы бөлімі) -->
+    <header class="flex justify-between items-center my-6">
+        <h1 class="text-3xl font-extrabold tracking-wider gradient-text">ӨРІС</h1>
+        <span class="text-xs bg-emerald-500/10 text-emerald-400 px-3 py-1 rounded-full border border-emerald-500/20 font-medium">Ауылдан тікелей</span>
+    </header>
+
+    <!-- Категориялар фильтрі -->
+    <div class="flex gap-2 overflow-x-auto pb-3 mb-6 scrollbar-none">
+        <button onclick="filterProducts('all')" class="bg-emerald-600 text-white text-sm px-4 py-2 rounded-full font-medium whitespace-nowrap cursor-pointer">Бәрі</button>
+        <button onclick="filterProducts('ет')" class="bg-gray-800 text-gray-300 text-sm px-4 py-2 rounded-full font-medium whitespace-nowrap cursor-pointer">Ет өнімдері</button>
+        <button onclick="filterProducts('сүт')" class="bg-gray-800 text-gray-300 text-sm px-4 py-2 rounded-full font-medium whitespace-nowrap cursor-pointer">Сүт өнімдері</button>
+        <button onclick="filterProducts('басқа')" class="bg-gray-800 text-gray-300 text-sm px-4 py-2 rounded-full font-medium whitespace-nowrap cursor-pointer">Басқа</button>
+    </div>
+
+    <!-- Өнімдер тізімі (Осы жерге өнімдер шығады) -->
+    <div id="productsContainer" class="grid grid-cols-1 gap-4">
+        <!-- Жаңа өнімдер динамикалы түрде жазылады -->
+    </div>
+
+    <!-- Төменгі Батырмалар Меgroup (Навигация) -->
+    <div class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-gray-900/90 backdrop-blur-md border-t border-gray-800 p-4 flex justify-around items-center z-50">
+        <button onclick="showPage('list')" class="text-emerald-400 flex flex-col items-center gap-1 cursor-pointer">
+            <i class="fa-solid fa-store text-xl"></i>
+            <span class="text-xs">Базар</span>
+        </button>
+        <button onclick="showPage('add')" class="bg-gradient-to-r from-emerald-500 to-teal-500 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg -mt-8 cursor-pointer">
+            <i class="fa-solid fa-plus text-xl"></i>
+        </button>
+        <button onclick="showPage('info')" class="text-gray-400 flex flex-col items-center gap-1 cursor-pointer">
+            <i class="fa-solid fa-circle-info text-xl"></i>
+            <span class="text-xs">Көмек</span>
+        </button>
+    </div>
+
+    <!-- ХАБАРЛАНДЫРУ ҚОСУ ЭКРАНЫ (Модальді терезе) -->
+    <div id="addPage" class="fixed inset-0 bg-[#0b0f19] p-6 overflow-y-auto hidden z-50 max-w-md mx-auto">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-xl font-bold text-white">Жаңа хабарландыру</h2>
+            <button onclick="showPage('list')" class="text-gray-400 text-2xl cursor-pointer">&times;</button>
+        </div>
+        
+        <form id="productForm" class="space-y-4">
+            <div>
+                <label class="block text-xs text-gray-400 mb-1">Өнім атауы</label>
+                <input type="text" id="pName" required placeholder="Мысалы: Семіз жылқы еті, қазы" class="w-full bg-gray-800 border border-gray-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500">
+            </div>
+            <div>
+                <label class="block text-xs text-gray-400 mb-1">Категория</label>
+                <select id="pCategory" class="w-full bg-gray-800 border border-gray-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500">
+                    <option value="ет">Ет өнімдері</option>
+                    <option value="сүт">Сүт өнімдері</option>
+                    <option value="басқа">Басқа (жем, бал т.б.)</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-xs text-gray-400 mb-1">Бағасы (тг)</label>
+                <input type="text" id="pPrice" required placeholder="Мысалы: 3200 тг/кг" class="w-full bg-gray-800 border border-gray-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500">
+            </div>
+            <div>
+                <label class="block text-xs text-gray-400 mb-1">Мекенжай (Ауыл, аудан)</label>
+                <input type="text" id="pLocation" required placeholder="Мысалы: Алға ауданы, Қарағаш ауылы" class="w-full bg-gray-800 border border-gray-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500">
+            </div>
+            <div>
+                <label class="block text-xs text-gray-400 mb-1">WhatsApp Нөміріңіз</label>
+                <input type="tel" id="pPhone" required placeholder="77071234567" class="w-full bg-gray-800 border border-gray-700 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500">
+            </div>
+            <button type="submit" class="w-full bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-bold py-3 rounded-xl shadow-lg pt-4 cursor-pointer">Жариялау</button>
+        </form>
+    </div>
+
+    <!-- КӨМЕК ЭКРАНЫ -->
+    <div id="infoPage" class="fixed inset-0 bg-[#0b0f19] p-6 hidden z-50 max-w-md mx-auto">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-xl font-bold text-white">Жоба туралы</h2>
+            <button onclick="showPage('list')" class="text-gray-400 text-2xl cursor-pointer">&times;</button>
+        </div>
+        <div class="bg-gray-800/50 border border-gray-800 rounded-2xl p-4 space-y-3 text-sm text-gray-300">
+            <p class="font-bold text-white text-base">«ӨРІС» платформасына қош келдіңіз!</p>
+            <p>Бұл қосымша ауылдағы ағайын мен қала халқын делдалсыз байланыстыру үшін жасалған.</p>
+            <p>Сатушымен байланысу үшін өнімнің астындағы жасыл батырманы бассаңыз, бірден оның WhatsApp желісіне өтесіз.</p>
+        </div>
+    </div>
+
+    <!-- Скриптті қосу -->
+    <script src="script.js"></script>
+</body>
+</html>
